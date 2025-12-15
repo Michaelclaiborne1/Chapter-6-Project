@@ -28,7 +28,7 @@ int main()
 		//Get Celsius equivalent
 		celsius = getCelsius(f);
 		//Display Fahrenheit and Celsius values
-		cout << setw(12) << f << setw(12) << fixed << setprecision(2) << celsius << endl;
+		cout << setw(12) << f << setw(12) << fixed << setprecision(1) << celsius << endl;
 	}
 	return 0;
 }
