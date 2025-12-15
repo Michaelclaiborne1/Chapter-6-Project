@@ -2,19 +2,39 @@
 //
 
 #include <iostream>
+#include <iomanip>
+using namespace std;
+
+//Named global constants
+const int MIN_FAHRENHEIT = 0;   // Minimum Fahrenheit value
+const int MAX_FAHRENHEIT = 20; // Maximum Fahrenheit value
+
+//Function to convert Fahrenheit to Celsius
+double getCelsius(int fahrenheit); 
 
 int main()
 {
-    std::cout << "Hello World!\n";
+    double celsius;
+    //Display table title 
+	cout << "Celsius Temperature Table" << endl;
+
+    //Display column headers
+	cout << setw(12) << "Fahrenheit" << setw(12) << "Celsius" << endl;
+	cout << "--------------------------------" << endl;
+
+	//Loop through Fahrenheit values
+	for (int f= MIN_FAHRENHEIT; f <= MAX_FAHRENHEIT; f++)
+	{
+		//Get Celsius equivalent
+		celsius = getCelsius(f);
+		//Display Fahrenheit and Celsius values
+		cout << setw(12) << f << setw(12) << fixed << setprecision(2) << celsius << endl;
+	}
+	return 0;
 }
 
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
+double getCelsius(int fahrenheit)
+{
+	return (5.0 / 9.0) * (fahrenheit - 32);
+}
 
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
