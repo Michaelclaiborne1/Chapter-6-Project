@@ -2,19 +2,61 @@
 //
 
 #include <iostream>
+#include <string>
+using namespace std;
+
+// Function prototypes
+void getRegInfo(string& regionName, int& accidents);
+bool isLower(int num1, int num2);
+void showLowest(string regionName, int accidents);
 
 int main()
 {
-    std::cout << "Hello World!\n";
+	string regionName, lowestRegion;
+	int accidents, lowestAccidents;
+
+	//Get first region info
+	getRegInfo(regionName, accidents);
+
+	//Initialize lowest values
+	lowestAccidents = accidents;
+	lowestRegion = regionName;
+
+	//There are 5 regions total, first already read
+	for (int i = 1; i < 5; i++)
+	{
+		getRegInfo(regionName, accidents);
+		if (isLower(accidents, lowestAccidents))
+		{
+			lowestAccidents = accidents;
+			lowestRegion = regionName;
+		}
+	}
+	showLowest(lowestRegion, lowestAccidents);
+	return 0;
 }
 
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
 
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
+void getRegInfo(string& regionName, int& accidents)
+{
+	cout << "Enter the region name: ";
+	cin>> regionName;
+	cout << "Enter the number of accidents in " << regionName << ": ";
+	cin >> accidents;
+	while (accidents < 0)
+	{
+		cout << "Accidents cannot be negative. Please re-enter: ";
+		cin >> accidents;
+	}
+
+}
+bool isLower(int num1, int num2)
+{
+	return num1 <= num2;
+}
+
+void showLowest(string regionName,int accidents)
+{
+	cout << "The region with the lowest number of accidents is " << regionName
+		<< " with " << accidents << " accidents." << endl;
+}
