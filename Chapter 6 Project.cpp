@@ -2,19 +2,72 @@
 //
 
 #include <iostream>
+#include <iomanip>
+using namespace std;
+
+//Function prototypes
+double getScore();
+bool isLower(double num1, double num2);
+bool isHigher(double num1, double num2);
+double calcAverage(double total, double minScore, double maxScore);
 
 int main()
 {
-    std::cout << "Hello World!\n";
+	double score, total = 0.0;
+	double minScore, maxScore;
+
+	//Get the first score
+	score = getScore();
+	minScore = score;
+	maxScore = score;
+	total += score;
+
+	//Get remaining four judge scores
+	for (int i=1; i < 5; i++)
+	{
+		score = getScore();
+		total += score;
+		if (isLower(score, minScore))
+			minScore = score;
+		if (isHigher(score, maxScore))
+			maxScore = score;
+	}
+
+	//Calculate and display average score
+	double average = calcAverage(total, minScore, maxScore);
+
+	cout << fixed << setprecision(1);
+	cout << "The average score is: " << average << endl;
+
+	return 0;
 }
 
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
+double getScore()
+{
+	double score;
+	cout << "Enter judge's score (0-10): ";
+	cin >> score;
+	
+	//Validate input
+	while (score < 0.0 || score > 10.0)
+	{
+		cout << "Invalid score. Please enter a score between 0 and 10: ";
+		cin >> score;
+	}
+	return score;
+}
 
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
+bool isLower(double num1, double num2)
+{
+	return num1 <= num2;
+}
+
+bool isHigher(double num1, double num2)
+{
+	return num1 >= num2;
+}
+
+double calcAverage(double total, double minScore, double maxScore)
+{
+	return (total - minScore - maxScore) / 3.0;
+}
